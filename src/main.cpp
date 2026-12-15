@@ -10620,17 +10620,6 @@ finally {
             return false;
         }
 
-        bool isOrbUnderClick = player1->m_touchingRings && player1->m_touchingRings->count() > 0;
-        if (isDual && player2 && player2->m_touchingRings && player2->m_touchingRings->count() > 0) {
-            isOrbUnderClick = true;
-        }
-
-        if (isDown && isOrbUnderClick && state.queuedInputs.empty()) {
-            state.ticksSinceInput = 0;
-            state.hasAppliedInput = isDown;
-            return false;
-        }
-
         if (isDown && state.queuedInputs.empty()) {
             state.releaseShiftTicks = 0;
         }
