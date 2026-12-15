@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - v2.2.6-beta
+      - fix/orb-input-buffer
 
 permissions:
   contents: read
