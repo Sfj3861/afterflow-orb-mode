@@ -192,7 +192,7 @@ namespace {
     constexpr int STAGE_MAX_STAGES = 24;
     constexpr int CUSTOM_STAGE_LIMIT = 4;
     constexpr int CUSTOM_TICKS_MIN = 1;
-    constexpr int CUSTOM_TICKS_MAX = 240;
+    constexpr int CUSTOM_TICKS_MAX = 480;
     constexpr int CUSTOM_TICKS_SAFE = 120;
     constexpr int MODE_TICK_COUNT = 8;
     char const* const MODE_TICK_NAMES[MODE_TICK_COUNT] = {
@@ -411,7 +411,7 @@ namespace {
         int nextSampleIndex = 0;
 
         void add(int tickCount) {
-            holdSamples[nextSampleIndex] = std::clamp(tickCount, 1, 240);
+            holdSamples[nextSampleIndex] = std::clamp(tickCount, 1, 480);
             nextSampleIndex = (nextSampleIndex + 1) % HOLD_SAMPLE_COUNT;
             sampleCount = std::min(sampleCount + 1, HOLD_SAMPLE_COUNT);
         }
