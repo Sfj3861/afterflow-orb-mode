@@ -10949,12 +10949,15 @@ finally {
         // advances two; neither device needs to render at 480 FPS.
         while (state.inputTickAccumulator + 1e-9 >= BUFFER_TICK_SECONDS) {
             state.inputTickAccumulator -= BUFFER_TICK_SECONDS;
+            bool sentTransition = false;
             while (!state.queuedInputs.empty() && state.queuedInputs.front().ticksRemaining <= 0) {
                 bool isDown = state.queuedInputs.front().isDown;
                 state.queuedInputs.pop_front();
                 state.releaseShiftTicks = isDown ? state.inputShiftTicks : 0;
                 if (isDown != state.hasAppliedInput) {
                     sendButton(gameLayer, isDown);
+                    sentTransition = true;
+                    break;
                 }
             }
             for (auto& queuedInput : state.queuedInputs) {
@@ -10962,6 +10965,12 @@ finally {
             }
             if (state.queuedInputs.empty()) {
                 state.inputShiftTicks = 0;
+                break;
+            }
+            // The game can only receive button transitions on an update callback.
+            // Keep any remaining elapsed time for the next callback so a press and
+            // release are never injected into the same rendered frame.
+            if (sentTransition) {
                 break;
             }
         }
