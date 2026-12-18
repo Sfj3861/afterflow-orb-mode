@@ -65,8 +65,6 @@ namespace {
 
     constexpr int MOD_HOOK_PRIORITY = -1000000;
     constexpr float TICK_DURATION = 0.25f;
-    // Buffered inputs advance on a fixed 240 Hz clock, independent of render FPS.
-    constexpr double BUFFER_TICK_SECONDS = 1.0 / 240.0;
     constexpr char const* KEYBIND_STAGE = "keybind-stage";
     constexpr char const* KEYBIND_TERMINAL = "keybind-terminal";
     constexpr char const* KEYBIND_INTRO_DONE = "keybind-intro-done";
@@ -462,7 +460,6 @@ namespace {
         int ticksWaveMode = 2;
 
         std::deque<QueuedInput> queuedInputs;
-        double inputTickAccumulator = 0.0;
         int inputShiftTicks = 0;
 
         float tickLengthSeconds = TICK_DURATION;
@@ -3034,7 +3031,6 @@ finally {
 
     void resetPending() {
         state.queuedInputs.clear();
-        state.inputTickAccumulator = 0.0;
         state.inputShiftTicks = 0;
         state.releaseShiftTicks = 0;
     }
@@ -10550,9 +10546,6 @@ finally {
     }
 
     void queueInput(int tickCount, bool isDown) {
-        if (state.queuedInputs.empty()) {
-            state.inputTickAccumulator = 0.0;
-        }
         state.queuedInputs.push_back({ tickCount, isDown });
     }
 
@@ -10916,7 +10909,7 @@ finally {
         }
     }
 
-    void deliverPending(PlayLayer* gameLayer, PlayerObject* playerObject, float deltaTime) {
+    void deliverPending(PlayLayer* gameLayer, PlayerObject* playerObject) {
         if (gameLayer->m_isPaused) {
             return;
         }
@@ -10941,45 +10934,29 @@ finally {
             return;
         }
 
-        if (deltaTime > 0.f) {
-            state.inputTickAccumulator += static_cast<double>(deltaTime);
+        // PlayerObject::update is called on each Geometry Dash simulation tick (240 Hz).
+        // Advance the queue exactly once per game tick; render deltaTime is not the clock.
+        for (auto& queuedInput : state.queuedInputs) {
+            if (queuedInput.ticksRemaining > 0) {
+                --queuedInput.ticksRemaining;
+            }
         }
-        // Consume elapsed 1/240-second ticks rather than one tick per rendered frame.
-        // A 60 FPS frame therefore advances four buffer ticks, while a 120 FPS frame
-        // advances two; neither device needs to render at 480 FPS.
-        while (state.inputTickAccumulator + 1e-9 >= BUFFER_TICK_SECONDS) {
-            state.inputTickAccumulator -= BUFFER_TICK_SECONDS;
 
-            // Advance the queue first, then deliver inputs whose delay has elapsed.
-            // Checking before decrementing made a 1-tick delay take 2 ticks.
-            for (auto& queuedInput : state.queuedInputs) {
-                if (queuedInput.ticksRemaining > 0) {
-                    --queuedInput.ticksRemaining;
-                }
-            }
-
-            bool sentTransition = false;
-            while (!state.queuedInputs.empty() && state.queuedInputs.front().ticksRemaining <= 0) {
-                bool isDown = state.queuedInputs.front().isDown;
-                state.queuedInputs.pop_front();
-                state.releaseShiftTicks = isDown ? state.inputShiftTicks : 0;
-                if (isDown != state.hasAppliedInput) {
-                    sendButton(gameLayer, isDown);
-                    sentTransition = true;
-                    break;
-                }
-            }
-            if (state.queuedInputs.empty()) {
-                state.inputShiftTicks = 0;
-                break;
-            }
-            // The game can only receive button transitions on an update callback.
-            // Keep any remaining elapsed time for the next callback so a press and
-            // release are never injected into the same rendered frame.
-            if (sentTransition) {
+        bool sentTransition = false;
+        while (!state.queuedInputs.empty() && state.queuedInputs.front().ticksRemaining <= 0) {
+            bool isDown = state.queuedInputs.front().isDown;
+            state.queuedInputs.pop_front();
+            state.releaseShiftTicks = isDown ? state.inputShiftTicks : 0;
+            if (isDown != state.hasAppliedInput) {
+                sendButton(gameLayer, isDown);
+                sentTransition = true;
                 break;
             }
         }
+        if (state.queuedInputs.empty()) {
+            state.inputShiftTicks = 0;
+        }
+        // Never inject a press and release in the same game tick.
     }
 }
 
@@ -11692,7 +11669,7 @@ class $modify(BufPlayerObject, PlayerObject) {
         if (gameLayer && this == gameLayer->m_player1 && !gameLayer->m_isPaused) {
             ++currentTick;
             if (state.isEnabled) {
-                deliverPending(gameLayer, this, deltaTime);
+                deliverPending(gameLayer, this);
             }
         }
 
