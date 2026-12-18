@@ -10949,6 +10949,15 @@ finally {
         // advances two; neither device needs to render at 480 FPS.
         while (state.inputTickAccumulator + 1e-9 >= BUFFER_TICK_SECONDS) {
             state.inputTickAccumulator -= BUFFER_TICK_SECONDS;
+
+            // Advance the queue first, then deliver inputs whose delay has elapsed.
+            // Checking before decrementing made a 1-tick delay take 2 ticks.
+            for (auto& queuedInput : state.queuedInputs) {
+                if (queuedInput.ticksRemaining > 0) {
+                    --queuedInput.ticksRemaining;
+                }
+            }
+
             bool sentTransition = false;
             while (!state.queuedInputs.empty() && state.queuedInputs.front().ticksRemaining <= 0) {
                 bool isDown = state.queuedInputs.front().isDown;
@@ -10959,9 +10968,6 @@ finally {
                     sentTransition = true;
                     break;
                 }
-            }
-            for (auto& queuedInput : state.queuedInputs) {
-                --queuedInput.ticksRemaining;
             }
             if (state.queuedInputs.empty()) {
                 state.inputShiftTicks = 0;
