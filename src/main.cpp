@@ -554,7 +554,7 @@ namespace {
         bool learningEnabled = true;
         bool fullSimulationState = true;
 
-        int orbWindowTicks = 6;
+        int orbWindowTicks = 16;
         int simulationTick = 0;
         int firstOrbTouchTick = -1;
         int orbUseTick = -1;
@@ -3085,7 +3085,7 @@ finally {
         state.autoNormalRunsEnabled = false;
         state.waveVersion46Mode = false;
         state.waveMarginEnabled = true;
-        state.orbWindowTicks = 6;
+        state.orbWindowTicks = 16;
         state.performanceMode = false;
         state.userBudgetMilliseconds = 8.0;
         state.wasAutoReleased = false;
@@ -9046,7 +9046,7 @@ finally {
             ++applied;
         }
         if (jsonInt(text, "orbWindowTicks", value)) {
-            state.orbWindowTicks = std::clamp(value, 1, 64);
+            state.orbWindowTicks = std::clamp(value, 1, 480);
             ++applied;
         }
         if (jsonInt(text, "shipMaxDelayTicks", value)) {
@@ -10090,7 +10090,7 @@ finally {
     }
 
     int alignOrb(PlayLayer* gameLayer, PlayerObject* player1, PlayerObject* player2, bool isDual, int horizonTicks, int releaseAfterTicks, int learnedDelay, int* landingTick) {
-        int searchWindowTicks = st(std::clamp(state.orbWindowTicks, 1, 64));
+        int searchWindowTicks = st(std::clamp(state.orbWindowTicks, 1, 480));
         int foundTick = 0;
         SimEnd simulationEnd;
         state.orbClickEnabled = false;
@@ -10720,7 +10720,7 @@ finally {
         }
 
         bool isGrounded = player1->m_isOnGround && (!player2 || player2->m_isOnGround);
-        if (isDown && !hasWave && !hasShip && state.orbAlignEnabled && state.smartEnabled && (!isGrounded || state.orbAlignToGround)) {
+        if (isDown && !hasWave && !hasShip && state.orbAlignEnabled && state.smartEnabled) {
             int orbLandingTick = 0;
             int candidateDelay = alignOrb(playLayer, player1, player2, isDual, horizonTicks, releaseAfterTicks, 0, &orbLandingTick);
             if (candidateDelay > 0) {
