@@ -12004,6 +12004,13 @@ class $modify(BufBaseGameLayer, GJBaseGameLayer) {
 
     void handleButton(bool isDown, int buttonId, bool isFirstPlayer) {
         if (!state.isSimulating && buttonId == 1 && !state.isInjecting) {
+            // Ignore duplicate state notifications from the input backend. A repeated
+            // DOWN without an intervening UP (or repeated UP) is not a new click.
+            // Letting it reach intercept() can schedule a second delayed press and,
+            // around an orb, trigger the game's click-orb boost for the same finger press.
+            if (isDown == state.hasRealInput) {
+                return;
+            }
             auto* player1 = this->m_player1;
             recordRealInput(isDown, player1);
             bool isHeld = intercept(this, isDown, isFirstPlayer);
