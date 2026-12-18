@@ -10942,14 +10942,12 @@ finally {
             }
         }
 
-        bool sentTransition = false;
         while (!state.queuedInputs.empty() && state.queuedInputs.front().ticksRemaining <= 0) {
             bool isDown = state.queuedInputs.front().isDown;
             state.queuedInputs.pop_front();
             state.releaseShiftTicks = isDown ? state.inputShiftTicks : 0;
             if (isDown != state.hasAppliedInput) {
                 sendButton(gameLayer, isDown);
-                sentTransition = true;
                 break;
             }
         }
