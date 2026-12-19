@@ -10683,6 +10683,10 @@ finally {
             }
         }
 
+        int const stageDelayTicks = hasWave ? state.ticksWaveMode : (hasShip ? std::clamp(state.shipMaxDelayTicks, 0, 16) : state.ticksAllModes);
+        int const modeDelayTicks = hasWave ? 0 : modeTicksAt(activeModeIndex());
+        int maxDelayTicks = st(modeDelayTicks > 0 ? modeDelayTicks : stageDelayTicks);
+
         bool hasFlyer = isFlying(player1) || (player2 && isFlying(player2));
         int groundHorizon = std::clamp(state.groundHorizonTicks, 48, 240);
         if (!hasFlyer && state.ticksAllModes + 48 > groundHorizon) {
@@ -10704,9 +10708,6 @@ finally {
         }
 
         bool isGrounded = player1->m_isOnGround && (!player2 || player2->m_isOnGround);
-        int const stageDelayTicks = hasWave ? state.ticksWaveMode : (hasShip ? std::clamp(state.shipMaxDelayTicks, 0, 16) : state.ticksAllModes);
-        int const modeDelayTicks = hasWave ? 0 : modeTicksAt(activeModeIndex());
-        int maxDelayTicks = st(modeDelayTicks > 0 ? modeDelayTicks : stageDelayTicks);
         if (maxDelayTicks > 0) {
             // Longer windows need more search time. Keep this bounded so a 480-tick
             // custom window gets a meaningful search budget without an unbounded hitch.
