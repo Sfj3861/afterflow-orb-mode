@@ -602,7 +602,7 @@ namespace {
     void cycleStage(int direction);
     void setStageIndex(int stageIndex);
     void toggleTerminal();
-    void toggleAfterflowPanel();
+    void toggleBetter EditPanel();
     std::string stageText();
 
     float stepScale() {
@@ -706,7 +706,7 @@ namespace {
         return Mod::get()->getSettingValue<bool>("mobile-floating-button-pause-menu");
     }
 
-    // A floating Afterflow button and a game button can end up in the same place, and the float
+    // A floating Better Edit button and a game button can end up in the same place, and the float
     // sits above the game: its touch comes first, so a tap that was aimed at the play button
     // would open a panel instead of jumping. A float therefore ignores a touch that is fast and
     // short and right on top of a game button, and takes everything else.
@@ -1426,7 +1426,7 @@ CLASS="afterflow"
 if [ "${1:-}" = "--inside" ]; then
     clear
     rm -f "$CLOSE"
-    printf '\n\033[1;38;5;141mAfterflow\033[0m  predictive input buffer\n\n'
+    printf '\n\033[1;38;5;141mBetter Edit\033[0m  predictive input buffer\n\n'
     stty -echo -icanon min 1 time 0 2>/dev/null || true
     tail -n 12 -F "$LOG" &
     TAIL_PID=$!
@@ -1538,7 +1538,7 @@ if [ -z "$KITTY" ]; then
     echo "kitty not found on path" >"$RUNDIR/kitty.log"
     exit 1
 fi
-nohup "$KITTY" --config "$KITTY_CONF" --title "Afterflow" --class "$CLASS" --instance-group afterflow \
+nohup "$KITTY" --config "$KITTY_CONF" --title "Better Edit" --class "$CLASS" --instance-group afterflow \
     -o confirm_os_window_close=0 -o close_on_child_death=yes \
     -o initial_window_width=100c -o initial_window_height=30c -o remember_window_size=no \
     /bin/bash "$0" --inside >"$RUNDIR/kitty.log" 2>&1 &
@@ -1576,8 +1576,8 @@ printf '%s\n' "$$" > "$PIDFILE"
 
 clear
 rm -f "$CLOSE"
-printf '\033]0;Afterflow\007'
-printf '\n\033[1;38;5;141mAfterflow\033[0m  predictive input buffer\n\n'
+printf '\033]0;Better Edit\007'
+printf '\n\033[1;38;5;141mBetter Edit\033[0m  predictive input buffer\n\n'
 
 stty -echo -icanon min 1 time 0 2>/dev/null || true
 tail -n 12 -F "$LOG" &
@@ -1588,7 +1588,7 @@ cleanup() {
     wait "$TAIL_PID" 2>/dev/null || true
     rm -f "$CLOSE" "$PIDFILE"
     stty echo icanon 2>/dev/null || true
-    osascript -e 'tell application "Terminal" to close (every window whose name is "Afterflow")' >/dev/null 2>&1 || true
+    osascript -e 'tell application "Terminal" to close (every window whose name is "Better Edit")' >/dev/null 2>&1 || true
 }
 trap 'exit 0' INT TERM HUP
 trap cleanup EXIT
@@ -1671,7 +1671,7 @@ try {
     [System.Windows.Forms.Application]::EnableVisualStyles()
 
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = 'Afterflow'
+    $form.Text = 'Better Edit'
     $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
     $form.Size = New-Object System.Drawing.Size(1000, 700)
     $form.MinimumSize = New-Object System.Drawing.Size(480, 280)
@@ -1696,7 +1696,7 @@ try {
     $text.TabStop = $true
     $form.Controls.Add($text)
 
-    $text.Text = "Afterflow  predictive input buffer`r`n`r`n"
+    $text.Text = "Better Edit  predictive input buffer`r`n`r`n"
 
     $script:lastLength = 0
     $script:share = [System.IO.FileShare]::ReadWrite -bor [System.IO.FileShare]::Delete
@@ -2097,13 +2097,13 @@ finally {
         std::string contentText;
         if (isMobileHost()) {
             contentText =
-                "Tap the Afterflow button in the pause menu to open the control deck.\n\n"
+                "Tap the Better Edit button in the pause menu to open the control deck.\n\n"
                 "Use the numbered segments to change stages.\n\n"
-                "A floating Afterflow button during play can be turned on in mod settings.";
+                "A floating Better Edit button during play can be turned on in mod settings.";
         }
         else {
             contentText = fmt::format(
-                "Afterflow uses Geode keybinds, so both controls can be changed.\n\n"
+                "Better Edit uses Geode keybinds, so both controls can be changed.\n\n"
                 "{}  open control deck\n{}  cycle stage\n\n"
                 "You can set these in Geode's mod settings or keybind popup.",
                 panelKey(),
@@ -2111,7 +2111,7 @@ finally {
             );
         }
         createQuickPopup(
-            "Afterflow controls",
+            "Better Edit controls",
             contentText,
             "Defaults are fine",
             "Open settings",
@@ -2148,7 +2148,7 @@ finally {
             }
             Keybind pressed(data.key, data.modifiers);
             if (keybindOnSetting(KEYBIND_TERMINAL, pressed)) {
-                toggleAfterflowPanel();
+                toggleBetter EditPanel();
                 return ListenerResult::Stop;
             }
             return ListenerResult::Propagate;
@@ -2162,7 +2162,7 @@ finally {
         });
         listenForKeybindSettingPresses(KEYBIND_TERMINAL, [](Keybind const&, bool isDown, bool isRepeat, double) {
             if (isDown && !isRepeat) {
-                toggleAfterflowPanel();
+                toggleBetter EditPanel();
             }
             return true;
         });
@@ -2678,7 +2678,7 @@ finally {
         std::thread([processId] {
             for (int attempt = 0; attempt < 50; ++attempt) {
                 Sleep(100);
-                HWND terminalWindow = FindWindowW(nullptr, L"Afterflow");
+                HWND terminalWindow = FindWindowW(nullptr, L"Better Edit");
                 if (!terminalWindow) {
                     continue;
                 }
@@ -2839,11 +2839,11 @@ finally {
         return false;
     }
 
-    // the "Afterflow" window only counts as ours when it belongs to the PID in our
+    // the "Better Edit" window only counts as ours when it belongs to the PID in our
     // pid file: title-only matching would bring-to-front/close windows from previous
-    // sessions (or any unrelated app the user titled Afterflow)
+    // sessions (or any unrelated app the user titled Better Edit)
     HWND windowsTerminalWindow() {
-        HWND window = FindWindowW(nullptr, L"Afterflow");
+        HWND window = FindWindowW(nullptr, L"Better Edit");
         if (!window) {
             return nullptr;
         }
@@ -3088,17 +3088,11 @@ finally {
     }
 
     void clickBudget() {
+        // A render hitch must not collapse the prediction budget. Doing so made
+        // the search abort immediately, after which intercept() forwarded the
+        // original press with no delay at all.
         double budgetScale = std::clamp(static_cast<double>(stepScale()), 1.0, 3.0);
-        double budgetMilliseconds = state.userBudgetMilliseconds * budgetScale;
-        if (state.automaticBudget) {
-            auto* cocosDirector = CCDirector::get();
-            double frameInterval = cocosDirector->getAnimationInterval() * 1000.0;
-            double frameDuration = cocosDirector->getDeltaTime() * 1000.0;
-            if (frameInterval > 0.0 && frameDuration > std::max(frameInterval * 2.0, 20.0)) {
-                budgetMilliseconds = std::min(budgetMilliseconds, 4.0 * budgetScale);
-            }
-        }
-        state.budgetMilliseconds = budgetMilliseconds;
+        state.budgetMilliseconds = state.userBudgetMilliseconds * budgetScale;
     }
 
     void applyStage() {
@@ -5269,9 +5263,9 @@ finally {
         return best;
     }
 
-    class AfterflowOverlay : public CCLayer {
+    class Better EditOverlay : public CCLayer {
     public:
-        static AfterflowOverlay* create();
+        static Better EditOverlay* create();
         bool init() override;
         void onEnter() override;
         void onExit() override;
@@ -5551,8 +5545,8 @@ finally {
         CCNode* m_pressedNode = nullptr;
     };
 
-    AfterflowOverlay* AfterflowOverlay::create() {
-        auto* overlay = new AfterflowOverlay();
+    Better EditOverlay* Better EditOverlay::create() {
+        auto* overlay = new Better EditOverlay();
         if (overlay && overlay->init()) {
             overlay->autorelease();
             return overlay;
@@ -5561,7 +5555,7 @@ finally {
         return nullptr;
     }
 
-    bool AfterflowOverlay::init() {
+    bool Better EditOverlay::init() {
         if (!CCLayer::init()) {
             return false;
         }
@@ -5633,7 +5627,7 @@ finally {
         return true;
     }
 
-    void AfterflowOverlay::buildDeck() {
+    void Better EditOverlay::buildDeck() {
         ccColor4F none = color4(0, 0, 0, 0);
 
         m_shell = nullptr;
@@ -6244,7 +6238,7 @@ finally {
         m_glassBackdropPainted = glass::hasBackdrop();
     }
 
-    void AfterflowOverlay::rebuildDeck() {
+    void Better EditOverlay::rebuildDeck() {
         if (!m_deck) {
             return;
         }
@@ -6285,7 +6279,7 @@ finally {
     // settings) used to rebuild the whole deck four times in one frame. Coalesce
     // listener-driven rebuilds into a single main-thread tick; explicit rebuilds
     // (steppers, stage add/remove) stay immediate.
-    void AfterflowOverlay::queueRebuildDeck() {
+    void Better EditOverlay::queueRebuildDeck() {
         if (!m_deck || m_rebuildQueued) {
             return;
         }
@@ -6296,7 +6290,7 @@ finally {
         });
     }
 
-    void AfterflowOverlay::layout() {
+    void Better EditOverlay::layout() {
         auto winSize = CCDirector::get()->getWinSize();
         m_lastLayoutWinSize = winSize;
         setContentSize(winSize);
@@ -6348,7 +6342,7 @@ finally {
         m_launcher->setPosition(m_launcherPosition);
     }
 
-    void AfterflowOverlay::refreshLauncher() {
+    void Better EditOverlay::refreshLauncher() {
         if (!m_launcher) {
             return;
         }
@@ -6364,11 +6358,11 @@ finally {
         m_launcher->setScale(m_launcherScale);
     }
 
-    CCPoint AfterflowOverlay::defaultLauncherPosition() const {
+    CCPoint Better EditOverlay::defaultLauncherPosition() const {
         return CCPoint(m_safeArea.getMaxX() - 44.f, m_safeArea.getMaxY() - 104.f);
     }
 
-    CCPoint AfterflowOverlay::clampLauncherPosition(CCPoint const& position) const {
+    CCPoint Better EditOverlay::clampLauncherPosition(CCPoint const& position) const {
         // matches the logo's half-size at the current scale, so a big panel scale
         // cannot push the edge of the mark outside the safe area
         float margin = 34.f * m_launcherScale + 2.f;
@@ -6385,7 +6379,7 @@ finally {
         return CCPoint(std::clamp(position.x, minX, maxX), std::clamp(position.y, minY, maxY));
     }
 
-    void AfterflowOverlay::saveLauncherPosition() {
+    void Better EditOverlay::saveLauncherPosition() {
         float width = std::max(1.f, m_safeArea.size.width);
         float height = std::max(1.f, m_safeArea.size.height);
         double normalizedX = (m_launcherPosition.x - m_safeArea.getMinX()) / width;
@@ -6394,7 +6388,7 @@ finally {
         Mod::get()->setSavedValue("ui-button-y", normalizedY);
     }
 
-    void AfterflowOverlay::applyTheme(int index) {
+    void Better EditOverlay::applyTheme(int index) {
         if (index < 0 || index >= THEME_COUNT) {
             return;
         }
@@ -6406,7 +6400,7 @@ finally {
         // no explicit rebuild: the four color listeners queue one coalesced rebuild
     }
 
-    void AfterflowOverlay::buildCreditsLayer() {
+    void Better EditOverlay::buildCreditsLayer() {
         if (!m_deck || m_creditsLayer) {
             return;
         }
@@ -6557,14 +6551,14 @@ finally {
         }
     }
 
-    void AfterflowOverlay::closeCreditsLayer() {
+    void Better EditOverlay::closeCreditsLayer() {
         if (m_creditsLayer) {
             m_creditsLayer->removeFromParentAndCleanup(true);
             m_creditsLayer = nullptr;
         }
     }
 
-    void AfterflowOverlay::buildLogLayer() {
+    void Better EditOverlay::buildLogLayer() {
         if (!m_deck || m_logLayer) {
             return;
         }
@@ -6674,7 +6668,7 @@ finally {
         refresh();
     }
 
-    void AfterflowOverlay::closeLogLayer() {
+    void Better EditOverlay::closeLogLayer() {
         m_logViewDragging = false;
         m_logViewDragMoved = false;
         if (m_logLayer) {
@@ -6689,7 +6683,7 @@ finally {
         m_logViewBar = nullptr;
     }
 
-    void AfterflowOverlay::applyTab() {
+    void Better EditOverlay::applyTab() {
         if (m_activeTab < 0) { m_activeTab = 0; }
         if (m_activeTab >= TAB_COUNT) { m_activeTab = TAB_COUNT - 1; }
 
@@ -6806,7 +6800,7 @@ finally {
         if (m_terminalButton) { m_terminalButton->setVisible(!isMobileHost() && isTerminalEnabled()); }
     }
 
-    void AfterflowOverlay::refresh() {
+    void Better EditOverlay::refresh() {
         if (!m_deck) {
             return;
         }
@@ -7303,19 +7297,19 @@ finally {
         updateHints();
     }
 
-    void AfterflowOverlay::updateHints() {
+    void Better EditOverlay::updateHints() {
         if (m_stageHintKeyLabel) { m_stageHintKeyLabel->setVisible(false); }
         if (m_stageHintLabel) { m_stageHintLabel->setVisible(false); }
         if (m_panelHintKeyLabel) { m_panelHintKeyLabel->setVisible(false); }
         if (m_panelHintLabel) { m_panelHintLabel->setVisible(false); }
     }
-    void AfterflowOverlay::tickRefresh(float) {
+    void Better EditOverlay::tickRefresh(float) {
         if (m_isOpen) {
             refresh();
         }
     }
 
-    void AfterflowOverlay::openPanel() {
+    void Better EditOverlay::openPanel() {
         if (m_isOpen) {
             return;
         }
@@ -7337,8 +7331,8 @@ finally {
         // and built on a tick; every open after that grabs it here and the panel is glass at once
         glass::captureBackdropWhenReady(this);
         refresh();
-        schedule(schedule_selector(AfterflowOverlay::tickRefresh), 0.2f);
-        schedule(schedule_selector(AfterflowOverlay::animTick));
+        schedule(schedule_selector(Better EditOverlay::tickRefresh), 0.2f);
+        schedule(schedule_selector(Better EditOverlay::animTick));
 
         m_scrim->stopAllActions();
         m_scrim->setVisible(true);
@@ -7355,7 +7349,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::closePanel() {
+    void Better EditOverlay::closePanel() {
         if (!m_isOpen) {
             return;
         }
@@ -7370,8 +7364,8 @@ finally {
         m_logDragging = false;
         m_logDragMoved = false;
         m_isOpen = false;
-        unschedule(schedule_selector(AfterflowOverlay::tickRefresh));
-        unschedule(schedule_selector(AfterflowOverlay::animTick));
+        unschedule(schedule_selector(Better EditOverlay::tickRefresh));
+        unschedule(schedule_selector(Better EditOverlay::animTick));
 
         m_deck->stopAllActions();
         m_deck->runAction(CCSequence::create(
@@ -7430,7 +7424,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::togglePanel() {
+    void Better EditOverlay::togglePanel() {
         if (g_stageKeyCapture) {
             cancelStageKeyCapture();
             return;
@@ -7443,7 +7437,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::popupTick(float dt) {
+    void Better EditOverlay::popupTick(float dt) {
         // a multi-second gap between ticks means the app was suspended in the
         // background; GL resources may not have survived it, so drop the glass
         // programs/backdrop and let them rebuild instead of stuttering on dead handles
@@ -7482,15 +7476,15 @@ finally {
         }
     }
 
-    void AfterflowOverlay::onEnter() {
+    void Better EditOverlay::onEnter() {
         if (!isMobileHost()) {
             setMouseEnabled(m_isOpen);
         }
         CCLayer::onEnter();
         layout();
         refresh();
-        unschedule(schedule_selector(AfterflowOverlay::popupTick));
-        schedule(schedule_selector(AfterflowOverlay::popupTick), 0.15f);
+        unschedule(schedule_selector(Better EditOverlay::popupTick));
+        schedule(schedule_selector(Better EditOverlay::popupTick), 0.15f);
         if (m_deck && !m_isOpen) {
             m_deck->setVisible(false);
         }
@@ -7500,7 +7494,7 @@ finally {
         refreshLauncher();
     }
 
-    void AfterflowOverlay::onExit() {
+    void Better EditOverlay::onExit() {
         if (!isMobileHost()) {
             setMouseEnabled(false);
         }
@@ -7512,17 +7506,17 @@ finally {
         m_isDraggingLauncher = false;
         m_pressedTarget = HitTarget::None;
         m_pressedNode = nullptr;
-        unschedule(schedule_selector(AfterflowOverlay::tickRefresh));
-        unschedule(schedule_selector(AfterflowOverlay::animTick));
-        unschedule(schedule_selector(AfterflowOverlay::popupTick));
+        unschedule(schedule_selector(Better EditOverlay::tickRefresh));
+        unschedule(schedule_selector(Better EditOverlay::animTick));
+        unschedule(schedule_selector(Better EditOverlay::popupTick));
         CCLayer::onExit();
     }
 
-    void AfterflowOverlay::registerWithTouchDispatcher() {
+    void Better EditOverlay::registerWithTouchDispatcher() {
         CCDirector::get()->getTouchDispatcher()->addTargetedDelegate(this, -1000, true);
     }
 
-    bool AfterflowOverlay::handleScrollWheel(float y) {
+    bool Better EditOverlay::handleScrollWheel(float y) {
         if (!m_isOpen || !m_deck || m_tutorialStep >= 0 || m_creditsLayer) {
             return false;
         }
@@ -7549,11 +7543,11 @@ finally {
         return true;
     }
 
-    bool AfterflowOverlay::scrollWheel(float y, float) {
+    bool Better EditOverlay::scrollWheel(float y, float) {
         return handleScrollWheel(y);
     }
 
-    bool AfterflowOverlay::ccTouchBegan(CCTouch* touch, CCEvent*) {
+    bool Better EditOverlay::ccTouchBegan(CCTouch* touch, CCEvent*) {
         if (!touch) {
             return false;
         }
@@ -7680,7 +7674,7 @@ finally {
         return false;
     }
 
-    void AfterflowOverlay::ccTouchMoved(CCTouch* touch, CCEvent*) {
+    void Better EditOverlay::ccTouchMoved(CCTouch* touch, CCEvent*) {
         if (!touch) {
             return;
         }
@@ -7777,7 +7771,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::releaseForwardedLauncherPress() {
+    void Better EditOverlay::releaseForwardedLauncherPress() {
         if (!m_launcherForwardedPress) {
             return;
         }
@@ -7797,7 +7791,7 @@ finally {
         state.forwardedPressSuperseded = false;
     }
 
-    void AfterflowOverlay::ccTouchEnded(CCTouch* touch, CCEvent*) {
+    void Better EditOverlay::ccTouchEnded(CCTouch* touch, CCEvent*) {
         if (!touch) {
             return;
         }
@@ -7949,7 +7943,7 @@ finally {
         restorePressed();
     }
 
-    void AfterflowOverlay::ccTouchCancelled(CCTouch* touch, CCEvent*) {
+    void Better EditOverlay::ccTouchCancelled(CCTouch* touch, CCEvent*) {
         m_logDragging = false;
         m_logDragMoved = false;
         m_logViewDragging = false;
@@ -7992,7 +7986,7 @@ finally {
         m_pressedTarget = HitTarget::None;
     }
 
-    AfterflowOverlay::HitTarget AfterflowOverlay::tutorialHit(CCPoint const& point) const {
+    Better EditOverlay::HitTarget Better EditOverlay::tutorialHit(CCPoint const& point) const {
         if (m_tutorialStep < 0 || !m_tutCard) {
             return HitTarget::None;
         }
@@ -8007,7 +8001,7 @@ finally {
         return HitTarget::None;
     }
 
-    void AfterflowOverlay::clearTutorialLayer() {
+    void Better EditOverlay::clearTutorialLayer() {
         if (m_tutorialLayer) {
             m_tutorialLayer->removeFromParentAndCleanup(true);
         }
@@ -8020,7 +8014,7 @@ finally {
         m_tutClosing = false;
     }
 
-    void AfterflowOverlay::startTutorial() {
+    void Better EditOverlay::startTutorial() {
         endTickEdit();
         m_draggingSlider = false;
         clearTutorialLayer();
@@ -8028,7 +8022,7 @@ finally {
         showTutorialStep();
     }
 
-    void AfterflowOverlay::showTutorialStep() {
+    void Better EditOverlay::showTutorialStep() {
         auto steps = tutorialSteps();
         if (m_tutorialStep < 0 || m_tutorialStep >= static_cast<int>(steps.size())) {
             return;
@@ -8044,7 +8038,7 @@ finally {
         beginTutorialMotion(step);
     }
 
-    void AfterflowOverlay::advanceTutorial() {
+    void Better EditOverlay::advanceTutorial() {
         if (m_tutTapNow && !m_tutActionDone) {
             int pendingTab = m_tutKindNow - TF_TAB0;
             if (pendingTab >= 0 && pendingTab < TAB_COUNT && pendingTab != m_activeTab) {
@@ -8061,7 +8055,7 @@ finally {
         showTutorialStep();
     }
 
-    void AfterflowOverlay::finishTutorial() {
+    void Better EditOverlay::finishTutorial() {
         m_tutorialStep = -1;
         Mod::get()->setSavedValue<bool>(TUTORIAL_DONE_KEY, true);
         (void)Mod::get()->saveData();
@@ -8074,7 +8068,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::buildTutorialLayer() {
+    void Better EditOverlay::buildTutorialLayer() {
         auto steps = tutorialSteps();
         if (!m_deck || m_tutorialStep < 0 || m_tutorialStep >= static_cast<int>(steps.size())) {
             return;
@@ -8197,7 +8191,7 @@ finally {
         makeDeckButton(m_tutCard, tutorialNextRect(zero), tr(isLast ? "done" : (isFirst ? "go" : "next")), true, false, 0.62f);
     }
 
-    void AfterflowOverlay::beginTutorialMotion(TutorialStep const& step) {
+    void Better EditOverlay::beginTutorialMotion(TutorialStep const& step) {
         if (!m_tutorialLayer) {
             return;
         }
@@ -8226,7 +8220,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::tutorialFrame(float dt) {
+    void Better EditOverlay::tutorialFrame(float dt) {
         if (!m_tutorialLayer || !m_tutShade || !m_tutCard || !m_tutCursor || !m_tutFx) {
             return;
         }
@@ -8396,7 +8390,7 @@ finally {
         }
     }
 
-    int AfterflowOverlay::tabSlotOfId(int id) const {
+    int Better EditOverlay::tabSlotOfId(int id) const {
         for (int slot = 0; slot < TAB_COUNT; ++slot) {
             if (m_tabOrder[slot] == id) {
                 return slot;
@@ -8405,12 +8399,12 @@ finally {
         return 0;
     }
 
-    int AfterflowOverlay::tabSlotAtX(float x) const {
+    int Better EditOverlay::tabSlotAtX(float x) const {
         float const rel = (x - CONTENT_X) / TAB_SLOT_WIDTH;
         return std::clamp(static_cast<int>(std::floor(rel)), 0, TAB_COUNT - 1);
     }
 
-    void AfterflowOverlay::layoutTabLabels() {
+    void Better EditOverlay::layoutTabLabels() {
         int const activeSlot = tabSlotOfId(m_activeTab);
         for (int slot = 0; slot < TAB_COUNT; ++slot) {
             auto* label = m_tabLabels[slot];
@@ -8435,7 +8429,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::drawTabIndicator() {
+    void Better EditOverlay::drawTabIndicator() {
         if (!m_tabBar) {
             return;
         }
@@ -8473,7 +8467,7 @@ finally {
         drawPill(x, baseWidth + stretch);
     }
 
-    void AfterflowOverlay::animTick(float dt) {
+    void Better EditOverlay::animTick(float dt) {
         if (!m_isOpen) {
             return;
         }
@@ -8557,7 +8551,7 @@ finally {
         tutorialFrame(dt);
     }
 
-    void AfterflowOverlay::beginTickEdit(int row) {
+    void Better EditOverlay::beginTickEdit(int row) {
         // typing into a tick field must not also feed an armed stage-key capture
         cancelStageKeyCapture();
         if (row < 0 || row > 1 || !m_tickInputs[row] || !customStageFor(state.stageIndex)) {
@@ -8570,14 +8564,14 @@ finally {
         m_tickInputs[row]->focus();
     }
 
-    void AfterflowOverlay::endTickEdit() {
+    void Better EditOverlay::endTickEdit() {
         if (m_editingRow >= 0 && m_editingRow < 2 && m_tickInputs[m_editingRow]) {
             m_tickInputs[m_editingRow]->unfocus();
         }
         m_editingRow = -1;
     }
 
-    void AfterflowOverlay::onTickInput(int row, std::string const& text) {
+    void Better EditOverlay::onTickInput(int row, std::string const& text) {
         if (m_suppressTickInput || row < 0 || row > 1) {
             return;
         }
@@ -8609,7 +8603,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::setSliderFromX(float x) {
+    void Better EditOverlay::setSliderFromX(float x) {
         auto* custom = customStageFor(state.stageIndex);
         if (!custom || m_sliderRow < 0 || m_sliderRow > 1) {
             return;
@@ -8626,7 +8620,7 @@ finally {
         setStageIndex(state.stageIndex);
     }
 
-    AfterflowOverlay::HitTarget AfterflowOverlay::hitTest(CCPoint const& point, int* stageSlot) const {
+    Better EditOverlay::HitTarget Better EditOverlay::hitTest(CCPoint const& point, int* stageSlot) const {
         if (logoRect().containsPoint(point)) {
             return HitTarget::Logo;
         }
@@ -8758,7 +8752,7 @@ finally {
         return HitTarget::None;
     }
 
-    CCNode* AfterflowOverlay::nodeForTarget(HitTarget target) const {
+    CCNode* Better EditOverlay::nodeForTarget(HitTarget target) const {
         switch (target) {
             case HitTarget::Dismiss: return m_dismissButton;
             case HitTarget::StageBack: return m_stageBackButton;
@@ -8774,7 +8768,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::pressTarget(HitTarget target) {
+    void Better EditOverlay::pressTarget(HitTarget target) {
         m_pressedNode = nodeForTarget(target);
         if (m_pressedNode) {
             m_pressedNode->stopAllActions();
@@ -8782,7 +8776,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::restorePressed() {
+    void Better EditOverlay::restorePressed() {
         glass::release();
         if (m_pressedNode) {
             m_pressedNode->stopAllActions();
@@ -8791,7 +8785,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::performTarget(HitTarget target) {
+    void Better EditOverlay::performTarget(HitTarget target) {
         if (target == HitTarget::Tab) {
             if (m_pressedStageSlot >= 0 && m_pressedStageSlot < TAB_COUNT) {
                 m_activeTab = m_tabOrder[m_pressedStageSlot];
@@ -8975,7 +8969,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::setConfigStatus(std::string const& text, bool ok) {
+    void Better EditOverlay::setConfigStatus(std::string const& text, bool ok) {
         if (!m_configStatusLabel) {
             return;
         }
@@ -8994,7 +8988,7 @@ finally {
         ));
     }
 
-    void AfterflowOverlay::exportConfig() {
+    void Better EditOverlay::exportConfig() {
         std::string text = fmt::format(
             "{{\"groundHorizonTicks\":{},\"waveHorizonTicks\":{},\"spamGapTicks\":{},"
             "\"autoReleaseWindowTicks\":{},\"orbWindowTicks\":{},\"shipMaxDelayTicks\":{},"
@@ -9012,7 +9006,7 @@ finally {
         setConfigStatus(ok ? tr("exported to clipboard") : tr("export failed"), ok);
     }
 
-    void AfterflowOverlay::importConfig() {
+    void Better EditOverlay::importConfig() {
         std::string text = geode::utils::clipboard::read();
         if (text.empty()) {
             setConfigStatus(tr("clipboard is empty"), false);
@@ -9067,7 +9061,7 @@ finally {
         refresh();
     }
 
-    std::vector<int>& AfterflowOverlay::modeSlots() {
+    std::vector<int>& Better EditOverlay::modeSlots() {
     if (!m_modeSlotsLoaded) {
         m_modeSlotsLoaded = true;
         m_modeSlots.clear();
@@ -9095,7 +9089,7 @@ finally {
     return m_modeSlots;
     }
 
-    void AfterflowOverlay::saveModeSlots() {
+    void Better EditOverlay::saveModeSlots() {
     std::string raw;
     for (size_t index = 0; index < m_modeSlots.size(); ++index) {
         if (index > 0) { raw += ','; }
@@ -9105,7 +9099,7 @@ finally {
     (void)Mod::get()->saveData();
     }
 
-    void AfterflowOverlay::updateModeIcons() {
+    void Better EditOverlay::updateModeIcons() {
         if (!m_modeIconContainer) {
             return;
         }
@@ -9181,7 +9175,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::copyLog() {
+    void Better EditOverlay::copyLog() {
         auto logs = recentLogSnapshot();
         std::string text;
         for (auto const& line : logs) {
@@ -9214,7 +9208,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::beginStageKeyCapture() {
+    void Better EditOverlay::beginStageKeyCapture() {
         if (stageKeySetting(state.stageIndex).empty()) {
             return;
         }
@@ -9225,7 +9219,7 @@ finally {
         refresh();
     }
 
-    void AfterflowOverlay::cancelStageKeyCapture() {
+    void Better EditOverlay::cancelStageKeyCapture() {
         if (!g_stageKeyCapture) {
             return;
         }
@@ -9234,7 +9228,7 @@ finally {
         refresh();
     }
 
-    void AfterflowOverlay::applyStageKey(Keybind const& keybind, bool clear) {
+    void Better EditOverlay::applyStageKey(Keybind const& keybind, bool clear) {
         auto settingName = stageKeySetting(state.stageIndex);
         auto stageTitle = stageTitleAt(state.stageIndex);
         g_stageKeyCapture = false;
@@ -9259,7 +9253,7 @@ finally {
         refresh();
     }
 
-    void AfterflowOverlay::pauseForPanel() {
+    void Better EditOverlay::pauseForPanel() {
         auto* gameLayer = GameManager::get()->m_playLayer;
         if (!gameLayer) {
             m_didPauseForPanel = false;
@@ -9289,7 +9283,7 @@ finally {
         ));
     }
 
-    void AfterflowOverlay::resumeFromPanel() {
+    void Better EditOverlay::resumeFromPanel() {
         if (!m_didPauseForPanel) {
             return;
         }
@@ -9301,7 +9295,7 @@ finally {
         }
     }
 
-    void AfterflowOverlay::removePauseLayers() {
+    void Better EditOverlay::removePauseLayers() {
         auto* scene = CCScene::get();
         if (!scene) {
             return;
@@ -9320,10 +9314,10 @@ finally {
     // scene's child array from a deferred callback can hit an array that is already
     // gone. We therefore remember the overlay we created and the scene it belongs to
     // instead of searching the scene for it.
-    AfterflowOverlay* g_afterflowOverlay = nullptr;
+    Better EditOverlay* g_afterflowOverlay = nullptr;
     CCScene* g_afterflowOverlayScene = nullptr;
 
-    AfterflowOverlay* activeAfterflowOverlay() {
+    Better EditOverlay* activeBetter EditOverlay() {
         if (!g_afterflowOverlay) {
             return nullptr;
         }
@@ -9334,8 +9328,8 @@ finally {
         return g_afterflowOverlay;
     }
 
-    void detachAfterflowOverlay() {
-        if (auto* overlay = activeAfterflowOverlay()) {
+    void detachBetter EditOverlay() {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->closePanel();
             overlay->removeFromParentAndCleanup(true);
         }
@@ -9343,13 +9337,13 @@ finally {
         g_afterflowOverlayScene = nullptr;
     }
 
-    void refreshAfterflowOverlay() {
-        if (auto* overlay = activeAfterflowOverlay()) {
+    void refreshBetter EditOverlay() {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->refresh();
         }
     }
 
-    void buildAfterflowOverlay(CCScene* scene) {
+    void buildBetter EditOverlay(CCScene* scene) {
         if (!scene) {
             return;
         }
@@ -9368,7 +9362,7 @@ finally {
             announcedBuild = true;
             log::info("afterflow: building overlay on first scene");
         }
-        auto* overlay = AfterflowOverlay::create();
+        auto* overlay = Better EditOverlay::create();
         if (!overlay) {
             return;
         }
@@ -9400,11 +9394,11 @@ finally {
                 }
                 return;
             }
-            buildAfterflowOverlay(runningScene);
+            buildBetter EditOverlay(runningScene);
         });
     }
 
-    void attachAfterflowOverlay(CCScene* scene) {
+    void attachBetter EditOverlay(CCScene* scene) {
         if (!scene) {
             return;
         }
@@ -9414,24 +9408,24 @@ finally {
         queueOverlayBuild(scene, 0);
     }
 
-    void ensureAfterflowOverlay() {
-        attachAfterflowOverlay(CCScene::get());
+    void ensureBetter EditOverlay() {
+        attachBetter EditOverlay(CCScene::get());
     }
 
-    void scheduleAfterflowOverlay(CCNode* host) {
+    void scheduleBetter EditOverlay(CCNode* host) {
         if (!host) {
             return;
         }
         host->runAction(CCSequence::create(
             CCDelayTime::create(0.15f),
             CallFuncExt::create([] {
-                ensureAfterflowOverlay();
+                ensureBetter EditOverlay();
             }),
             nullptr
         ));
     }
 
-    void toggleAfterflowPanel() {
+    void toggleBetter EditPanel() {
         // g_stageKeyCapture deliberately not blocking here: overlay->togglePanel()
         // already cancels an armed capture, which was unreachable while this returned
         if (inEditor()) {
@@ -9441,10 +9435,10 @@ finally {
         if (!scene || typeinfo_cast<CCTransitionScene*>(scene)) {
             return;
         }
-        auto* overlay = activeAfterflowOverlay();
+        auto* overlay = activeBetter EditOverlay();
         if (!overlay) {
-            buildAfterflowOverlay(scene);
-            overlay = activeAfterflowOverlay();
+            buildBetter EditOverlay(scene);
+            overlay = activeBetter EditOverlay();
         }
         if (overlay) {
             overlay->togglePanel();
@@ -10698,9 +10692,6 @@ finally {
         if (hasWave) {
             horizonTicks = fullWaveHorizon(isMini);
         }
-        int const stageDelayTicks = hasWave ? state.ticksWaveMode : (hasShip ? std::clamp(state.shipMaxDelayTicks, 0, 16) : state.ticksAllModes);
-        int const modeDelayTicks = hasWave ? 0 : modeTicksAt(activeModeIndex());
-        int maxDelayTicks = st(modeDelayTicks > 0 ? modeDelayTicks : stageDelayTicks);
         if (maxDelayTicks <= 0) {
             state.hasAppliedInput = isDown;
             return false;
@@ -10713,6 +10704,15 @@ finally {
         }
 
         bool isGrounded = player1->m_isOnGround && (!player2 || player2->m_isOnGround);
+        int const stageDelayTicks = hasWave ? state.ticksWaveMode : (hasShip ? std::clamp(state.shipMaxDelayTicks, 0, 16) : state.ticksAllModes);
+        int const modeDelayTicks = hasWave ? 0 : modeTicksAt(activeModeIndex());
+        int maxDelayTicks = st(modeDelayTicks > 0 ? modeDelayTicks : stageDelayTicks);
+        if (maxDelayTicks > 0) {
+            // Longer windows need more search time. Keep this bounded so a 480-tick
+            // custom window gets a meaningful search budget without an unbounded hitch.
+            double const windowScale = std::clamp(static_cast<double>(maxDelayTicks) / 48.0, 1.0, 3.0);
+            state.budgetMilliseconds = std::max(state.budgetMilliseconds, state.userBudgetMilliseconds * windowScale);
+        }
         if (isDown && !hasWave && !hasShip && state.orbAlignEnabled && state.smartEnabled) {
             int orbLandingTick = 0;
             int candidateDelay = alignOrb(playLayer, player1, player2, isDual, horizonTicks, releaseAfterTicks, 0, &orbLandingTick);
@@ -10823,7 +10823,7 @@ finally {
             sendButton(gameLayer, state.hasRealInput);
         }
         applyStage();
-        refreshAfterflowOverlay();
+        refreshBetter EditOverlay();
         if (didChange) {
             say("stage set -> {}", stageBanner());
         }
@@ -10991,7 +10991,7 @@ $on_mod(Loaded) {
         // the overlay of the previous scene goes away with that scene
         g_afterflowOverlay = nullptr;
         g_afterflowOverlayScene = nullptr;
-        attachAfterflowOverlay(scene);
+        attachBetter EditOverlay(scene);
     });
     (void)sceneListener;
     listenForSettingChanges<bool>("terminal-enabled", [](bool enabled) {
@@ -11000,14 +11000,14 @@ $on_mod(Loaded) {
             closeTerminal();
         }
         // the panel button follows the same switch, live
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     // both floating-button switches apply where they are read: the in-game float via
     // the overlay launcher, the pause-menu one via the pause layer's own button
     static auto gameButtonListener = listenForSettingChanges<bool>("mobile-floating-button-in-game", [](bool) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->refreshLauncherVisibility();
         }
     });
@@ -11023,51 +11023,51 @@ $on_mod(Loaded) {
         }
     });
     static auto primaryColorListener = listenForSettingChanges<ccColor3B>("ui-primary-color", [](ccColor3B) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     static auto secondaryColorListener = listenForSettingChanges<ccColor3B>("ui-secondary-color", [](ccColor3B) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     // surface and text colors feed the same deck, so they rebuild live like the accents do;
     // without a listener they only took effect on the next manual rebuild
     static auto surfaceColorListener = listenForSettingChanges<ccColor3B>("ui-surface-color", [](ccColor3B) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     static auto textColorListener = listenForSettingChanges<ccColor3B>("ui-text-color", [](ccColor3B) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     static auto glowListener = listenForSettingChanges<bool>("ui-glow", [](bool) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     static auto panelScaleListener = listenForSettingChanges<double>("ui-panel-scale", [](double) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     // the whole deck is built with the strings of the active language, and the labels also
     // switch font, so a language change needs a full rebuild
     static auto languageListener = listenForSettingChanges<std::string>("ui-language", [](std::string const&) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     static auto fontScaleListener = listenForSettingChanges<double>("ui-font-scale", [](double) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
     static auto styleListener = listenForSettingChanges<std::string>("ui-style", [](std::string const&) {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->queueRebuildDeck();
         }
     });
@@ -11078,7 +11078,7 @@ $on_mod(Loaded) {
             Mod::get()->setSettingValue<std::string>("ui-style", uiStyleName(implied));
         }
         // the panel has to be hidden while the backdrop is grabbed, or the glass would mirror itself
-        auto* overlay = activeAfterflowOverlay();
+        auto* overlay = activeBetter EditOverlay();
         if (overlay) {
             overlay->queueRebuildDeck();
         }
@@ -11103,7 +11103,7 @@ $on_mod(Loaded) {
     say("starting mode: {}", stageBanner());
     say("{} cycles anywhere: 2/2 -> 4/4 -> 8/8 -> 16/8 -> 24/12 -> 32/16 -> 40/20 -> off", stageKey());
     if (isMobileHost()) {
-        say("tap the Afterflow logo to open the control deck");
+        say("tap the Better Edit logo to open the control deck");
     }
     else {
         say("{} opens the control deck", panelKey());
@@ -11179,7 +11179,7 @@ class $modify(BufPlayLayer, PlayLayer) {
         state.wasAutoReleased = false;
         forgetPress();
         resetPending();
-        scheduleAfterflowOverlay(this);
+        scheduleBetter EditOverlay(this);
         return true;
     }
 
@@ -11310,10 +11310,10 @@ namespace {
     }
 }
 
-class AfterflowPauseButton : public CCLayer {
+class Better EditPauseButton : public CCLayer {
 public:
-    static AfterflowPauseButton* create(float size) {
-        auto* node = new AfterflowPauseButton();
+    static Better EditPauseButton* create(float size) {
+        auto* node = new Better EditPauseButton();
         if (node && node->init(size)) {
             node->autorelease();
             return node;
@@ -11395,7 +11395,7 @@ public:
         }
 
         Loader::get()->queueInMainThread([] {
-            toggleAfterflowPanel();
+            toggleBetter EditPanel();
         });
     }
 
@@ -11490,13 +11490,13 @@ class $modify(BufPauseLayer, PauseLayer) {
     void onEnter() {
         PauseLayer::onEnter();
         // the same float serves the run and the pause menu, and the two are allowed to disagree
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->setPauseMenuActive(true);
         }
     }
 
     void onExit() {
-        if (auto* overlay = activeAfterflowOverlay()) {
+        if (auto* overlay = activeBetter EditOverlay()) {
             overlay->setPauseMenuActive(false);
         }
         PauseLayer::onExit();
@@ -11543,7 +11543,7 @@ class $modify(BufPauseLayer, PauseLayer) {
         // always build the button (setVisible follows the switch at the end) so the
         // setting can show and hide it live; gating creation here left the switch
         // inert until the pause menu happened to be recreated
-        auto* button = AfterflowPauseButton::create(size);
+        auto* button = Better EditPauseButton::create(size);
         if (!button) {
             return;
         }
@@ -11572,7 +11572,7 @@ class $modify(BufMenuLayer, MenuLayer) {
             }),
             nullptr
         ));
-        scheduleAfterflowOverlay(this);
+        scheduleBetter EditOverlay(this);
         return true;
     }
 };
@@ -11584,7 +11584,7 @@ class $modify(BufEditorLayer, LevelEditorLayer) {
         // keybind and the prediction itself disabled in the menus afterwards
         g_inEditor = isSuccess;
         dropGhosts();
-        detachAfterflowOverlay();
+        detachBetter EditOverlay();
         return isSuccess;
     }
 
