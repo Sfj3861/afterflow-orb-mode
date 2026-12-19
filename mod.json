@@ -7,10 +7,10 @@
     "ios": "2.2091"
   },
   "id": "afterflow.prsevend",
-  "name": "Afterflow",
+  "name": "Better Edit",
   "version": "2.29.12",
   "developer": "prsevend",
-  "description": "a predictive input cheat that fixes your early clicks and makes them accurate, with customizable UI colors and a polished control panel.",
+  "description": "a predictive input timing utility with customizable controls and a polished control panel.",
   "tags": [
     "gameplay",
     "utility",
