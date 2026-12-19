@@ -1057,7 +1057,7 @@ namespace {
             { "no activity yet / inputs will appear here", "aún no hay actividad / los inputs aparecerán aquí", "chưa có hoạt động / input sẽ hiện ở đây", "пока пусто / ввод появится здесь" },
             { "starting mode: {}", "modo inicial: {}", "chế độ bắt đầu: {}", "стартовый режим: {}" },
             { "{} cycles anywhere: 2/2 -> 4/4 -> 8/8 -> 16/8 -> 24/12 -> 32/16 -> 40/20 -> off", "{} cambia en cualquier lugar: 2/2 -> 4/4 -> 8/8 -> 16/8 -> 24/12 -> 32/16 -> 40/20 -> off", "{} đổi ở mọi nơi: 2/2 -> 4/4 -> 8/8 -> 16/8 -> 24/12 -> 32/16 -> 40/20 -> tắt", "{} переключает везде: 2/2 -> 4/4 -> 8/8 -> 16/8 -> 24/12 -> 32/16 -> 40/20 -> выкл" },
-            { "tap the afterflow logo to open the control deck", "toca el logo de afterflow para abrir el panel de control", "chạm logo afterflow để mở bảng điều khiển", "нажмите на логотип afterflow, чтобы открыть панель управления" },
+            { "tap the Better Edit logo to open the control deck", "toca el logo de Better Edit para abrir el panel de control", "chạm logo Better Edit để mở bảng điều khiển", "нажмите на логотип Better Edit, чтобы открыть панель управления" },
             { "{} opens the control deck", "{} abre el panel de control", "{} mở bảng điều khiển", "{} открывает панель управления" },
             { "host os: {} ({})", "sistema: {} ({})", "hệ điều hành: {} ({})", "система: {} ({})" },
             { "version check: up to date (v{})", "comprobación de versión: al día (v{})", "kiểm tra phiên bản: mới nhất (v{})", "проверка обновлений: актуальная версия (v{})" },
@@ -1081,8 +1081,8 @@ namespace {
             { "{} cycle -> {}", "ciclo de {} -> {}", "chu kỳ {} -> {}", "{} цикл -> {}" },
             { "buffer ready | {} | {} cycles", "búfer listo | {} | {} ciclos", "bộ đệm sẵn sàng | {} | {} chu kỳ", "буфер готов | {} | {} циклов" },
             // credits
-            { "afterflow - who put it together", "afterflow - quién lo hizo", "afterflow - ai đã tạo nên", "afterflow — кто это сделал" },
-            { "creator of afterflow + original ui", "creador de afterflow + interfaz original", "người tạo ra afterflow + giao diện gốc", "автор afterflow и оригинального интерфейса" },
+            { "Better Edit - who put it together", "Better Edit - quién lo hizo", "Better Edit - ai đã tạo nên", "Better Edit — кто это сделал" },
+            { "creator of Better Edit + original ui", "creador de Better Edit + interfaz original", "người tạo ra Better Edit + giao diện gốc", "автор Better Edit и оригинального интерфейса" },
             { "the liquid glass style - port of the community fork", "el estilo de vidrio líquido - port de un fork de la comunidad", "kiểu kính lỏng - bản port từ fork cộng đồng", "стиль жидкого стекла — порт форка сообщества" },
             { "baller.w21 - mobile support and a ton of stuff", "baller.w21 - soporte móvil y muchísimas cosas más", "baller.w21 - hỗ trợ di động và rất nhiều thứ", "baller.w21 — поддержка мобильных и очень много всего" },
             { "tick", "tick", "tick", "тик" },
@@ -1101,20 +1101,20 @@ namespace {
             { "control panel", "panel de control", "bảng điều khiển", "панель управления" },
             { "nyxx6_1 - a ton of ideas", "nyxx6_1 - muchísimas ideas", "nyxx6_1 - rất nhiều ý tưởng", "nyxx6_1 — очень много идей" },
             // tutorial (full sentences: the card re-wraps them per language)
-            { "welcome to afterflow", "bienvenido a afterflow", "chào mừng đến afterflow", "добро пожаловать в afterflow" },
-            { "afterflow fixes your early clicks so they land accurately. this quick tour shows what each tab does, and you can skip it right now.", "afterflow corrige tus clics anticipados para que caigan con precisión. este tour rápido muestra qué hace cada pestaña, y puedes omitirlo ahora mismo.", "afterflow sửa những cú nhấn sớm của bạn để chúng rơi đúng lúc. chuyến tham quan nhanh này cho biết mỗi tab làm gì, và bạn có thể bỏ qua ngay bây giờ.", "afterflow исправляет ранние нажатия, чтобы они срабатывали точно. этот короткий тур покажет, что делает каждая вкладка, и его можно пропустить прямо сейчас." },
+            { "welcome to Better Edit", "bienvenido a Better Edit", "chào mừng đến Better Edit", "добро пожаловать в Better Edit" },
+            { "Better Edit fixes early clicks so they land accurately. this quick tour shows what each tab does, and you can skip it right now.", "Better Edit corrige tus clics anticipados para que caigan con precisión. este tour rápido muestra qué hace cada pestaña, y puedes omitirlo ahora mismo.", "Better Edit sửa những cú nhấn sớm của bạn để chúng rơi đúng lúc. chuyến tham quan nhanh này cho biết mỗi tab làm gì, và bạn có thể bỏ qua ngay bây giờ.", "Better Edit исправляет ранние нажатия, чтобы они срабатывали точно. этот короткий тур покажет, что делает каждая вкладка, и его можно пропустить прямо сейчас." },
             { "the panel", "el panel", "bảng điều khiển", "панель" },
             { "the game pauses while this panel is open.", "el juego se pausa mientras este panel está abierto.", "trò chơi sẽ tạm dừng khi bảng này đang mở.", "игра ставится на паузу, пока эта панель открыта." },
             { "close it any time with the x in the top right.", "ciérralo cuando quieras con la x de arriba a la derecha.", "đóng lại bất cứ lúc nào bằng chữ x ở góc trên bên phải.", "закрывайте её в любой момент крестиком в правом верхнем углу." },
             { "close it with the x or {0}.", "ciérralo con la x o con {0}.", "đóng bằng chữ x hoặc {0}.", "закройте крестиком или клавишей {0}." },
             { "the text up top shows whether the buffer is on.", "el texto de arriba muestra si el búfer está activo.", "dòng chữ phía trên cho biết bộ đệm đang bật hay tắt.", "текст сверху показывает, включён ли буфер." },
-            { "tap the afterflow logo any time to replay this tour.", "toca el logo de afterflow cuando quieras para repetir este tour.", "chạm logo afterflow bất cứ lúc nào để xem lại tour này.", "нажмите на логотип afterflow в любое время, чтобы повторить тур." },
+            { "tap the Better Edit logo any time to replay this tour.", "toca el logo de Better Edit cuando quieras para repetir este tour.", "chạm logo Better Edit bất cứ lúc nào để xem lại tour này.", "нажмите на логотип Better Edit в любое время, чтобы повторить тур." },
             { "log tab", "pestaña de registro", "tab nhật ký", "вкладка журнала" },
-            { "a live feed of what afterflow is doing: stage changes, predictions and update checks.", "un feed en vivo de lo que hace afterflow: cambios de etapa, predicciones y comprobaciones de actualización.", "luồng trực tiếp về những gì afterflow đang làm: đổi giai đoạn, dự đoán và kiểm tra cập nhật.", "живая лента того, что делает afterflow: смена ступеней, предсказания и проверки обновлений." },
+            { "a live feed of what Better Edit is doing: stage changes, predictions and update checks.", "un feed en vivo de lo que hace Better Edit: cambios de etapa, predicciones y comprobaciones de actualización.", "luồng trực tiếp về những gì Better Edit đang làm: đổi giai đoạn, dự đoán và kiểm tra cập nhật.", "живая лента того, что делает Better Edit: смена ступеней, предсказания и проверки обновлений." },
             { "copy puts the whole log on your clipboard.", "copiar pone todo el registro en tu portapapeles.", "sao chép đưa toàn bộ nhật ký vào bộ nhớ tạm.", "копия отправляет весь журнал в буфер обмена." },
             { "terminal opens the log in its own window.", "terminal abre el registro en su propia ventana.", "terminal mở nhật ký trong cửa sổ riêng.", "терминал открывает журнал в отдельном окне." },
             { "stage tab", "pestaña de etapas", "tab giai đoạn", "вкладка ступеней" },
-            { "a stage is how far afterflow may delay a click to fix it.", "una etapa es cuánto puede retrasar afterflow un clic para corregirlo.", "giai đoạn là mức afterflow có thể trì hoãn một cú nhấn để sửa nó.", "ступень — это насколько afterflow может задержать нажатие, чтобы исправить его." },
+            { "a stage is how far Better Edit may delay a click to fix it.", "una etapa es cuánto puede retrasar Better Edit un clic para corregirlo.", "giai đoạn là mức Better Edit có thể trì hoãn một cú nhấn để sửa nó.", "ступень — это насколько Better Edit может задержать нажатие, чтобы исправить его." },
             { "the numbers are ticks: 4 ticks is one frame at 60 fps.", "los números son ticks: 4 ticks es un fotograma a 60 fps.", "các con số là tick: 4 tick là một khung hình ở 60 fps.", "числа — это тики: 4 тика — это один кадр при 60 fps." },
             { "a higher stage can correct earlier clicks.", "una etapa más alta puede corregir clics más tempranos.", "giai đoạn cao hơn có thể sửa những cú nhấn sớm hơn.", "более высокая ступень исправляет более ранние нажатия." },
             { "tap a stage to switch to it.", "toca una etapa para cambiar a ella.", "chạm một giai đoạn để chuyển sang.", "нажмите на ступень, чтобы выбрать её." },
@@ -1132,7 +1132,7 @@ namespace {
             { "export copies your tuning as json, import loads it back.", "exportar copia tu ajuste como json, importar lo carga.", "xuất sẽ sao chép cấu hình của bạn dưới dạng json, nhập sẽ tải lại.", "экспорт сохраняет вашу настройку в json, импорт загружает её обратно." },
             { "you're all set", "ya está todo", "bạn đã sẵn sàng", "всё готово" },
             { "that's everything.", "eso es todo.", "đó là tất cả.", "это всё." },
-            { "tap the afterflow logo any time to see this tour again.", "toca el logo de afterflow cuando quieras para ver este tour otra vez.", "chạm logo afterflow bất cứ lúc nào để xem lại tour này.", "нажмите на логотип afterflow в любое время, чтобы снова увидеть тур." },
+            { "tap the Better Edit logo any time to see this tour again.", "toca el logo de Better Edit cuando quieras para ver este tour otra vez.", "chạm logo Better Edit bất cứ lúc nào để xem lại tour này.", "нажмите на логотип Better Edit в любое время, чтобы снова увидеть тур." },
         };
         for (auto const& entry : TABLE) {
             if (english == entry.en) {
@@ -5126,17 +5126,17 @@ finally {
             stageSwitchLine = trFormat(tr("tap a stage to switch, or press {0} to cycle."), stageKeyName);
         }
 
-        steps.push_back({ tr("welcome to afterflow"), -1, build({
-            "afterflow fixes your early clicks so they land accurately. this quick tour shows what each tab does, and you can skip it right now.",
+        steps.push_back({ tr("welcome to Better Edit"), -1, build({
+            "Better Edit fixes early clicks so they land accurately. this quick tour shows what each tab does, and you can skip it right now.",
         }), TF_NONE, false, TF_LOGO, TF_NONE });
         steps.push_back({ tr("the panel"), 0, build({
             "the game pauses while this panel is open.",
             panelCloseLine,
             "the text up top shows whether the buffer is on.",
-            "tap the afterflow logo any time to replay this tour.",
+            "tap the Better Edit logo any time to replay this tour.",
         }), TF_DISMISS, false, TF_HEADER, TF_NONE });
         auto logSentences = std::vector<std::string>{
-            "a live feed of what afterflow is doing: stage changes, predictions and update checks.",
+            "a live feed of what Better Edit is doing: stage changes, predictions and update checks.",
             "copy puts the whole log on your clipboard.",
         };
         if (!mobile) {
@@ -5144,7 +5144,7 @@ finally {
         }
         steps.push_back({ tr("log tab"), -1, build(logSentences), TF_TAB0, true, TF_LOGPANE, TF_COPY });
         steps.push_back({ tr("stage tab"), -1, build({
-            "a stage is how far afterflow may delay a click to fix it.",
+            "a stage is how far Better Edit may delay a click to fix it.",
             "the numbers are ticks: 4 ticks is one frame at 60 fps.",
             "a higher stage can correct earlier clicks.",
             stageSwitchLine,
@@ -5164,7 +5164,7 @@ finally {
         }), TF_TAB2, true, TF_SWATCHES, TF_CONFIG });
         steps.push_back({ tr("you're all set"), -1, build({
             "that's everything.",
-            "tap the afterflow logo any time to see this tour again.",
+            "tap the Better Edit logo any time to see this tour again.",
         }), TF_NONE, false, TF_LOGO, TF_NONE });
         return steps;
     }
@@ -5798,7 +5798,7 @@ finally {
             m_deck->addChild(mark, 3);
         }
 
-        if (auto* brandName = makeBrandWordmark("afterflow", 0.84f)) {
+        if (auto* brandName = makeBrandWordmark("Better Edit", 0.84f)) {
             brandName->setPosition(CCPoint(MARGIN + 42.f, HEADER_Y));
             m_deck->addChild(brandName, 3);
         }
@@ -6476,7 +6476,7 @@ finally {
             title->setPosition(CCPoint(22.f, height - 38.f));
             sheet->addChild(title, 2);
         }
-        if (auto* subtitle = makeLabel(tr("afterflow - who put it together"), false, 0.44f, faintTextColor())) {
+        if (auto* subtitle = makeLabel(tr("Better Edit - who put it together"), false, 0.44f, faintTextColor())) {
             subtitle->setAnchorPoint(CCPoint(0.f, 0.5f));
             subtitle->setPosition(CCPoint(22.f, height - 64.f));
             sheet->addChild(subtitle, 2);
@@ -6504,7 +6504,7 @@ finally {
             std::string role;
         };
         CreditRow const rows[4] = {
-            { "fl", "flsyze", tr("creator of afterflow + original ui") },
+            { "fl", "flsyze", tr("creator of Better Edit + original ui") },
             { "br", "bare", tr("the liquid glass style - port of the community fork") },
             { "sa", "Sir Abraham Creakstopher the second", tr("baller.w21 - mobile support and a ton of stuff") },
             { "lg", "Legion", tr("nyxx6_1 - a ton of ideas") },
@@ -9183,7 +9183,7 @@ finally {
             text += '\n';
         }
         if (text.empty()) {
-            text = "no afterflow activity yet\n";
+            text = "no Better Edit activity yet\n";
         }
         bool didCopy = geode::utils::clipboard::write(text.c_str());
         if (m_copyLabel) {
