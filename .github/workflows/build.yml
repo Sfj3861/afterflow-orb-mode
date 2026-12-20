@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   # ------------------------------------------------------------------ 2.2091
-  # The current target: Geode 6.0.0 / GD 2.2091. Every platform is built from
+  # The current target: Geode 6.1.0 / GD 2.2091. Every platform is built from
   # the same checkout and the platform packages are merged into one package by
   # the `package` job below.
   build:
@@ -64,7 +64,7 @@ jobs:
           configure-args: ${{ matrix.config.configure-args }}
 
   package:
-    name: Package builds (GD 2.2091)
+    name: Package builds (Geode 6.1.0 / GD 2.2091)
     runs-on: ubuntu-latest
     needs: ['build']
     if: ${{ !cancelled() }}
