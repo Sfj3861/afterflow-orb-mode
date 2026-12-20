@@ -62,12 +62,12 @@ add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 # Set up dependencies, resources, and link Geode.
 setup_geode_mod(${PROJECT_NAME})
 
-# Afterflow ships one package: gd 2.2091 on geode 6 (or newer). The geode 5.11 api split the
+# Afterflow ships one package: gd 2.2091 on geode 6.1.0 (or newer). The geode 5.11 api split the
 # text input, scroll, web request and play layer calls, and a build made for the other api line
 # cannot even be loaded by the other loader, so a geode 5 sdk is a hard error rather than a
 # second, silently different, binary.
-if (GEODE_VERSION VERSION_LESS 6.0.0)
-    message(FATAL_ERROR "Afterflow: requires Geode 6.0.0 or newer, found ${GEODE_VERSION}")
+if (GEODE_VERSION VERSION_LESS 6.1.0)
+    message(FATAL_ERROR "Afterflow: requires Geode 6.1.0 or newer, found ${GEODE_VERSION}")
 endif()
 
 if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS)
