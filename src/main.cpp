@@ -192,7 +192,7 @@ namespace {
     constexpr int STAGE_MAX_STAGES = 24;
     constexpr int CUSTOM_STAGE_LIMIT = 4;
     constexpr int CUSTOM_TICKS_MIN = 1;
-    constexpr int CUSTOM_TICKS_MAX = 480;
+    constexpr int CUSTOM_TICKS_MAX = 720;
     constexpr int CUSTOM_TICKS_SAFE = 120;
     constexpr int MODE_TICK_COUNT = 8;
     char const* const MODE_TICK_NAMES[MODE_TICK_COUNT] = {
@@ -411,7 +411,7 @@ namespace {
         int nextSampleIndex = 0;
 
         void add(int tickCount) {
-            holdSamples[nextSampleIndex] = std::clamp(tickCount, 1, 480);
+            holdSamples[nextSampleIndex] = std::clamp(tickCount, 1, 720);
             nextSampleIndex = (nextSampleIndex + 1) % HOLD_SAMPLE_COUNT;
             sampleCount = std::min(sampleCount + 1, HOLD_SAMPLE_COUNT);
         }
@@ -9036,7 +9036,7 @@ finally {
             ++applied;
         }
         if (jsonInt(text, "orbWindowTicks", value)) {
-            state.orbWindowTicks = std::clamp(value, 1, 480);
+            state.orbWindowTicks = std::clamp(value, 1, 720);
             ++applied;
         }
         if (jsonInt(text, "shipMaxDelayTicks", value)) {
@@ -10080,7 +10080,7 @@ finally {
     }
 
     int alignOrb(PlayLayer* gameLayer, PlayerObject* player1, PlayerObject* player2, bool isDual, int horizonTicks, int releaseAfterTicks, int learnedDelay, int* landingTick) {
-        int searchWindowTicks = st(std::clamp(state.orbWindowTicks, 1, 480));
+        int searchWindowTicks = st(std::clamp(state.orbWindowTicks, 1, 720));
         int foundTick = 0;
         SimEnd simulationEnd;
         state.orbClickEnabled = false;
@@ -10709,7 +10709,7 @@ finally {
 
         bool isGrounded = player1->m_isOnGround && (!player2 || player2->m_isOnGround);
         if (maxDelayTicks > 0) {
-            // Longer windows need more search time. Keep this bounded so a 480-tick
+            // Longer windows need more search time. Keep this bounded so a 720-tick
             // custom window gets a meaningful search budget without an unbounded hitch.
             double const windowScale = std::clamp(static_cast<double>(maxDelayTicks) / 48.0, 1.0, 3.0);
             state.budgetMilliseconds = std::max(state.budgetMilliseconds, state.userBudgetMilliseconds * windowScale);
