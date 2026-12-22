@@ -7,6 +7,7 @@ on:
       - main
       - v2.2.6-beta
       - fix/orb-input-buffer
+      - build/geode-6.1.0-480-ticks
 
 permissions:
   contents: read
